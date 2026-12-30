@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Buku Kas &amp; Catatan Arisan RT</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-tint: #f0fdfa;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+      padding-bottom: 32px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 14px 16px 14px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner { max-width: 640px; margin: 0 auto; }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .app-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .app-subtitle { font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .hdr-btn {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hdr-btn.sync {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+    }
+
+    .hdr-btn:active { transform: scale(0.97); }
+    .hdr-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    /* Container */
+    .container { max-width: 640px; margin: 0 auto; padding: 14px 12px 24px; }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 10px 4px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 15px; font-weight: 800; color: var(--text); }
+
+    /* Hero */
+    .hero-card {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card.danger {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+    }
+
+    .hero-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; opacity: 0.9; }
+    .hero-value { font-size: 28px; font-weight: 800; margin: 2px 0 6px; letter-spacing: -0.5px; }
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Summary Grid */
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-box { border-radius: 12px; padding: 10px; border: 1px solid var(--border); background: #f8fafc; }
+    .stat-box.teal { background: var(--primary-tint); border-color: #99f6e4; }
+    .stat-box.blue { background: #eff6ff; border-color: #bfdbfe; }
+    .stat-box.amber { background: #fffbeb; border-color: #fde68a; }
+    .stat-box.green { background: #ecfdf5; border-color: #a7f3d0; }
+    .stat-box.red { background: #fef2f2; border-color: #fecaca; }
+
+    .stat-label { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .stat-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .info-banner {
+      margin-top: 10px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .unreturned-banner {
+      margin-top: 10px;
+      background: #fff7ed;
+      border: 1.5px solid #fb923c;
+      color: #9a3412;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Month bar */
+    .month-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .month-btn {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 20px; font-weight: 800;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .month-select {
+      flex: 1; height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 14px; font-weight: 800;
+      padding: 0 10px; text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none; border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px; font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-wa { background: #16a34a; color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+
+    /* Search & Filter */
+    .search-input {
+      width: 100%; padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px; font-family: inherit;
+      margin-bottom: 10px; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .filter-pills {
+      display: flex; gap: 6px; margin-bottom: 12px;
+      overflow-x: auto; padding-bottom: 4px;
+    }
+    .pill {
+      padding: 8px 13px; border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff; color: var(--muted);
+      font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .pill.warn.active { background: #ea580c; border-color: #ea580c; color: #ffffff; }
+
+    /* Member Cards */
+    .member-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+    }
+    .member-card.lunas { border-left: 5px solid var(--success); }
+    .member-card.kurang { border-left: 5px solid var(--amber); }
+    .member-card.belum { border-left: 5px solid var(--danger); }
+    .member-card.belum-kembali { border-left: 5px solid #ea580c; background: #fffaf5; }
+
+    .member-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .member-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; border-radius: 7px;
+      background: #f1f5f9; color: var(--text);
+      font-size: 11.5px; font-weight: 800; margin-right: 6px;
+    }
+    .member-name { font-size: 15px; font-weight: 800; color: var(--text); }
+
+    .badge {
+      display: inline-block; padding: 3px 8px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap;
+    }
+    .badge-lunas { background: var(--success-bg); color: var(--success); }
+    .badge-kurang { background: var(--amber-bg); color: #b45309; }
+    .badge-belum { background: var(--danger-bg); color: var(--danger); }
+    .badge-tag { background: #f1f5f9; color: #475569; margin-top: 4px; }
+    .badge-khusus { background: #ede9fe; color: #6d28d9; margin-top: 4px; }
+    .badge-tanpa { background: #e0f2fe; color: #0369a1; margin-top: 4px; }
+    .badge-change-pending { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; margin-top: 4px; }
+    .badge-change-done { background: #dcfce7; color: #166534; margin-top: 4px; }
+
+    .member-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px; padding-top: 7px;
+      border-top: 1px dashed var(--border); font-size: 12.5px;
+    }
+    .member-note { margin-top: 5px; font-size: 11.5px; color: var(--muted); }
+
+    .debt-list {
+      margin-top: 8px; padding: 8px 10px;
+      border-radius: 10px; background: #fef2f2;
+      border: 1px solid #fecaca; font-size: 12px; color: #991b1b;
+    }
+    .debt-list-item {
+      display: flex; justify-content: space-between; gap: 8px;
+      padding: 3px 0; border-bottom: 1px dashed #fecaca;
+    }
+    .debt-list-item:last-child { border-bottom: none; }
+
+    /* Ledger Rows */
+    .row-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 12px; border-radius: 12px;
+      background: #f8fafc; border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .row-left { flex: 1; min-width: 0; }
+    .row-date { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .row-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .row-right { text-align: right; flex-shrink: 0; }
+    .row-amount { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 5px; color: var(--text); }
+    .form-control {
+      width: 100%; padding: 11px 12px;
+      border: 1.5px solid var(--border); border-radius: 11px;
+      font-size: 14.5px; font-family: inherit;
+      background: #ffffff; color: var(--text); outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex; align-items: flex-end; justify-content: center;
+      z-index: 100;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-sheet {
+      background: #ffffff; width: 100%; max-width: 480px;
+      max-height: 92vh; overflow-y: auto;
+      border-top-left-radius: 22px; border-top-right-radius: 22px;
+      padding: 16px 16px 22px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+    }
+    @media (min-width: 600px) { .modal-sheet { border-radius: 18px; } }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .close-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: none; background: #f1f5f9; color: var(--muted);
+      font-size: 20px; font-weight: 800; cursor: pointer;
+    }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .quick-btn {
+      padding: 9px 4px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #f8fafc;
+      font-size: 12.5px; font-weight: 800; color: var(--text); cursor: pointer;
+    }
+    .quick-btn.active { background: var(--primary-tint); border-color: var(--primary); color: var(--primary-dark); }
+
+    .calc-box {
+      border-radius: 12px; padding: 12px; text-align: center;
+      margin-bottom: 12px; border: 1.5px solid var(--border);
+    }
+    .calc-box.pas { background: var(--success-bg); border-color: var(--success); color: #065f46; }
+    .calc-box.kembali { background: var(--blue-bg); border-color: var(--blue); color: #1e40af; }
+    .calc-box.kembali-pending { background: #fff7ed; border-color: #fb923c; color: #9a3412; }
+    .calc-box.kurang { background: var(--amber-bg); border-color: var(--amber); color: #92400e; }
+    .calc-box.nol { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+    .calc-big { font-size: 22px; font-weight: 900; margin-top: 2px; }
+
+    .change-status-wrap {
+      margin-bottom: 12px; padding: 10px;
+      border-radius: 12px; background: #f8fafc; border: 1px solid var(--border);
+    }
+    .change-status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .status-toggle-btn {
+      padding: 10px 8px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #ffffff;
+      color: var(--muted); font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .status-toggle-btn.active-done { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .status-toggle-btn.active-pending { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+
+    .sheet-status-box {
+      padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .sheet-status-box.ok { background: var(--success-bg); color: #065f46; border: 1px solid var(--success); }
+    .sheet-status-box.empty { background: var(--amber-bg); color: #92400e; border: 1px solid var(--amber); }
+
+    .app-footer { text-align: center; padding: 16px 12px 10px; color: var(--muted); font-size: 12px; }
+    .reset-link {
+      background: transparent; border: 1px solid #fecaca; color: var(--danger);
+      padding: 7px 12px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; z-index: 200;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      max-width: 92vw; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <div class="app-title">Buku Kas &amp; Catatan Arisan RT</div>
+          <div class="app-subtitle" id="headerSubtitle">20 Anggota • Arisan 25rb + Posyandu 2rb + Agustusan</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn sync" id="btnSyncSheet">🔄 Kirim ke Google Sheet</button>
+        <button type="button" class="hdr-btn" id="btnOpenSheetSettings">⚙️ Link Sheet</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tabs -->
+    <nav class="tabs" aria-label="Navigasi Utama">
+      <button type="button" class="tab-btn active" data-tab="iuran">💰 Iuran Bulan</button>
+      <button type="button" class="tab-btn" data-tab="utang">📋 Rekap Utang</button>
+      <button type="button" class="tab-btn" data-tab="saldo">📒 Saldo Kas</button>
+    </nav>
+
+    <!-- TAB 1: IURAN BULAN -->
+    <section id="tabPanelIuran">
+      <div class="card">
+        <div class="month-bar">
+          <button type="button" class="month-btn" id="btnPrevMonth" aria-label="Bulan Sebelumnya">&#8249;</button>
+          <select class="month-select" id="monthSelect" aria-label="Pilih Bulan"></select>
+          <button type="button" class="month-btn" id="btnNextMonth" aria-label="Bulan Berikutnya">&#8250;</button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-label" id="heroLabel">Total Masuk — Desember 2026</div>
+          <div class="hero-value" id="statTotalMasuk">Rp0</div>
+          <div class="hero-meta">
+            <span id="statLunasInfo">Lunas: 0/20</span>
+            <span id="statBelumInfo">Belum Bayar: 0</span>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box teal">
+            <div class="stat-label">Uang Arisan</div>
+            <div class="stat-val" id="statArisan">Rp400.000</div>
+            <div class="stat-note">Pemenang arisan bulan ini</div>
+          </div>
+          <div class="stat-box blue">
+            <div class="stat-label">Posyandu</div>
+            <div class="stat-val" id="statPosyandu">Rp0</div>
+            <div class="stat-note" id="statPosyanduNote">Rp2.000 x 0 org</div>
+          </div>
+          <div class="stat-box amber">
+            <div class="stat-label">Agustusan</div>
+            <div class="stat-val" id="statAgustusan">Rp0</div>
+            <div class="stat-note" id="statAgustusanNote">Iuran Agustusan bulan ini</div>
+          </div>
+          <div class="stat-box green">
+            <div class="stat-label">Sisa Masuk Kas</div>
+            <div class="stat-val" id="statSisaKas">Rp0</div>
+            <div class="stat-note">Total - Arisan - Posyandu - Agust.</div>
+          </div>
+        </div>
+
+        <div class="unreturned-banner hidden" id="unreturnedBanner">
+          <div>
+            <div>⏳ Total Kembalian Belum Dikasih</div>
+            <div style="font-size:11px;font-weight:600;opacity:0.9;" id="unreturnedCountText">0 anggota menunggu kembalian</div>
+          </div>
+          <div style="font-size:17px;font-weight:900;" id="unreturnedTotalVal">Rp0</div>
+        </div>
+
+        <div class="info-banner hidden" id="monthBanner"></div>
+
+        <div style="margin-top: 10px;">
+          <button type="button" class="btn btn-wa btn-block" id="btnCopyWa">📋 Salin Laporan WA</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Daftar Anggota (<span id="memberCountLabel">20</span>)</div>
+        </div>
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari nama anggota...">
+        <div class="filter-pills">
+          <button type="button" class="pill active" data-filter="all">Semua</button>
+          <button type="button" class="pill" data-filter="lunas">Lunas</button>
+          <button type="button" class="pill" data-filter="belum">Belum Bayar</button>
+          <button type="button" class="pill" data-filter="kurang">Sebagian/Utang</button>
+          <button type="button" class="pill warn" data-filter="belum_kembali">⏳ Belum Kembali</button>
+        </div>
+        <div id="membersList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REKAP UTANG -->
+    <section id="tabPanelUtang" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Rekap Utang Per Nama</div>
+          <select class="form-control" id="debtCutoffSelect" style="width: auto; padding: 6px 10px; font-size: 12.5px; font-weight: 700;" aria-label="Batas Bulan Rekap Utang"></select>
+        </div>
+
+        <div class="hero-card danger">
+          <div class="hero-label" id="debtHeroLabel">Total Tunggakan s/d Desember 2026</div>
+          <div class="hero-value" id="debtTotalAll">Rp0</div>
+          <div class="hero-meta">
+            <span id="debtCountBerutang">Penunggak: 0 orang</span>
+            <span id="debtCountLunas">Lunas Semua: 0 orang</span>
+          </div>
+        </div>
+
+        <div class="summary-grid" style="margin-bottom: 10px;">
+          <div class="stat-box red">
+            <div class="stat-label">Jumlah Penunggak</div>
+            <div class="stat-val" id="debtCardBerutang" style="color: var(--danger);">0 orang</div>
+          </div>
+          <div class="stat-box green">
+            <div class="stat-label">Lunas Semua</div>
+            <div class="stat-val" id="debtCardLunas" style="color: var(--success);">0 orang</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-wa btn-block" id="btnCopyDebtWa">📋 Salin Daftar Utang ke WA</button>
+      </div>
+
+      <div class="card">
+        <div class="filter-pills">
+          <button type="button" class="pill active" data-debt-filter="utang">Hanya Yang Berutang</button>
+          <button type="button" class="pill" data-debt-filter="all">Semua Anggota (<span id="debtAllCount">20</span>)</button>
+        </div>
+        <div id="debtMembersList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SALDO KAS -->
+    <section id="tabPanelSaldo" class="hidden">
+      <div class="card">
+        <div class="hero-card" style="margin-bottom: 12px;">
+          <div class="hero-label">Status Buku Saldo Kas RT</div>
+          <div class="hero-value" id="ledgerBalanceBadge" style="font-size: 23px;">BALANCE: Rp1.577.000</div>
+          <div class="hero-meta">
+            <span id="ledgerTotalMasuk">Masuk: Rp0</span>
+            <span id="ledgerTotalKeluar">Keluar: Rp0</span>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+          <div class="card-title">Riwayat Transaksi</div>
+          <button type="button" class="btn btn-sm btn-primary" id="btnOpenLedgerModal">+ Tambah Transaksi</button>
+        </div>
+        <div id="ledgerList"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <div>Data tersimpan otomatis di perangkat Anda</div>
+      <button type="button" class="reset-link" id="btnOpenReset">Reset Data Awal</button>
+    </footer>
+  </main>
+
+  <!-- MODAL: Link Google Sheet -->
+  <div class="modal-backdrop hidden" id="sheetModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ Link Google Sheet</div>
+        <button type="button" class="close-btn" data-close="sheetModal">&times;</button>
+      </div>
+      <div class="sheet-status-box empty" id="sheetStatusBox">Status: Belum diset</div>
+      <div class="form-group">
+        <label class="form-label" for="sheetUrlInput">URL Web App Google Apps Script (/exec)</label>
+        <input type="url" class="form-control" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        <div style="font-size:11.5px;color:var(--muted);margin-top:5px;">
+          Tempel URL hasil Deploy Web App dari Google Apps Script Anda, lalu klik <strong>Simpan Link</strong>.
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+        <button type="button" class="btn btn-outline" style="color:var(--danger);" id="btnClearSheetUrl">Hapus</button>
+        <button type="button" class="btn btn-primary" id="btnSaveSheetUrl">Simpan Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Bayar & Kembalian -->
+  <div class="modal-backdrop hidden" id="payModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="payModalName">Nama Anggota</div>
+          <div style="font-size: 12px; color: var(--muted);" id="payModalSub">Desember 2026</div>
+        </div>
+        <button type="button" class="close-btn" data-close="payModal">&times;</button>
+      </div>
+      <input type="hidden" id="payMemberId">
+      <div style="background: var(--primary-tint); border: 1px solid #99f6e4; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: 700; color: var(--primary-dark);">Tagihan Bulan Ini</span>
+          <strong style="font-size: 18px; color: var(--primary-dark);" id="payTagihanVal">Rp37.000</strong>
+        </div>
+        <div style="font-size: 11.5px; color: #115e59; margin-top: 2px;" id="payTagihanDetail">Arisan 25rb + Posyandu 2rb + Agustusan 10rb</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="payAmountInput">Uang Diterima / Dibayar (Rp)</label>
+        <div class="quick-grid">
+          <button type="button" class="quick-btn" id="btnQuickPas">Uang Pas</button>
+          <button type="button" class="quick-btn" data-quick="50000">50rb</button>
+          <button type="button" class="quick-btn" data-quick="52000">52rb</button>
+          <button type="button" class="quick-btn" data-quick="57000">57rb</button>
+          <button type="button" class="quick-btn" data-quick="100000">100rb</button>
+          <button type="button" class="quick-btn" data-quick="102000">102rb</button>
+          <button type="button" class="quick-btn" data-quick="107000">107rb</button>
+        </div>
+        <input type="number" inputmode="numeric" class="form-control" id="payAmountInput" placeholder="Masukkan nominal...">
+      </div>
+      <div class="calc-box pas" id="calcBox">
+        <div style="font-size: 11.5px; font-weight: 800; text-transform: uppercase;" id="calcLabel">Status</div>
+        <div class="calc-big" id="calcValue">Uang Pas</div>
+        <div style="font-size: 11.5px; margin-top: 2px;" id="calcSub">Tidak ada kembalian</div>
+      </div>
+      <div class="change-status-wrap hidden" id="changeStatusWrap">
+        <div class="form-label" style="margin-bottom:0;">Status Kembalian</div>
+        <div class="change-status-grid">
+          <button type="button" class="status-toggle-btn" id="btnChangeDone">✅ Sudah Dikembalikan</button>
+          <button type="button" class="status-toggle-btn active-pending" id="btnChangePending">⏳ Belum Dikembalikan</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="payNoteInput">Catatan (Opsional)</label>
+        <input type="text" class="form-control" id="payNoteInput" placeholder="Contoh: Lunas / kurang Agustusan">
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px;">
+        <button type="button" class="btn btn-outline" style="color: var(--danger);" id="btnPayReset">Reset Rp0</button>
+        <button type="button" class="btn btn-primary" id="btnPaySave">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Tambah Transaksi -->
+  <div class="modal-backdrop hidden" id="ledgerModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">+ Tambah Transaksi Kas</div>
+        <button type="button" class="close-btn" data-close="ledgerModal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ledgerDate">Tanggal</label>
+        <input type="text" class="form-control" id="ledgerDate" placeholder="Contoh: 12/1/27">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ledgerTitle">Keterangan</label>
+        <input type="text" class="form-control" id="ledgerTitle" placeholder="Contoh: Arisan Januari 2027">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ledgerType">Jenis Transaksi</label>
+        <select class="form-control" id="ledgerType">
+          <option value="masuk">Masuk (+)</option>
+          <option value="keluar">Keluar (-)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ledgerAmount">Nominal (Rp)</label>
+        <input type="number" inputmode="numeric" class="form-control" id="ledgerAmount" placeholder="Contoh: 100000">
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btnSaveLedger">Simpan Transaksi</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Reset -->
+  <div class="modal-backdrop hidden" id="resetModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">Reset Data Awal</div>
+        <button type="button" class="close-btn" data-close="resetModal">&times;</button>
+      </div>
+      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 16px;">
+        Kembalikan semua data ke kondisi awal (Desember 2026, Total Tunggakan Rp202.000, Bu Puspo Lunas Rp0, Saldo Kas Rp1.577.000)?
+      </p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button type="button" class="btn btn-outline" data-close="resetModal">Batal</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmReset">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'arisan_rt_fixed_v14';
+      var SCRIPT_URL_KEY = 'arisan_rt_script_url';
+      var FEE_ARISAN = 25000;
+      var FEE_POSYANDU = 2000;
+      var ARISAN_PAYOUT = 400000;
+
+      var MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      var MONTH_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      var AVAILABLE_MONTHS = [
+        '2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12',
+        '2027-01','2027-02','2027-03','2027-04','2027-05','2027-06',
+        '2027-07','2027-08','2027-09','2027-10','2027-11','2027-12'
+      ];
+
+      var currentMonth = '2026-12';
+      var debtCutoffMonth = '2026-12';
+      var currentFilter = 'all';
+      var currentDebtFilter = 'utang';
+      var searchQuery = '';
+      var modalChangeReturned = true;
+      var toastTimer = null;
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      function formatRp(amount) {
+        var n = Math.round(Number(amount) || 0);
+        return (n < 0 ? '-' : '') + 'Rp' + Math.abs(n).toLocaleString('id-ID');
+      }
+
+      function formatMonth(key) {
+        var p = key.split('-');
+        return (MONTH_NAMES[parseInt(p[1], 10) - 1] || '') + ' ' + p[0];
+      }
+
+      function formatMonthShort(key) {
+        var p = key.split('-');
+        return (MONTH_SHORT[parseInt(p[1], 10) - 1] || '') + ' ' + p[0];
+      }
+
+      function isAgustusanActive(mk) { return mk >= '2026-09'; }
+
+      function getMemberFee(member, mk) {
+        if (!isAgustusanActive(mk)) return FEE_ARISAN + FEE_POSYANDU;
+        return FEE_ARISAN + FEE_POSYANDU + (Number(member.agustusanFee) || 0);
+      }
+
+      function getScriptUrl() {
+        try { return (window.localStorage.getItem(SCRIPT_URL_KEY) || '').trim(); } catch (e) { return ''; }
+      }
+
+      function setScriptUrl(url) {
+        try { window.localStorage.setItem(SCRIPT_URL_KEY, String(url || '').trim()); } catch (e) {}
+      }
+
+      function createInitialData() {
+        var members = [
+          { id: 1, name: 'Bu Poni', agustusanFee: 0 },
+          { id: 2, name: 'Bu Pras/Dani', agustusanFee: 0 },
+          { id: 3, name: 'Bu Ina Hesti', agustusanFee: 0 },
+          { id: 4, name: 'Bu Yayuk', agustusanFee: 0 },
+          { id: 5, name: 'Bu Agus/Arum', agustusanFee: 10000 },
+          { id: 6, name: 'Bu Angga', agustusanFee: 10000 },
+          { id: 7, name: 'Bu Arif', agustusanFee: 10000 },
+          { id: 8, name: 'Bu As', agustusanFee: 10000 },
+          { id: 9, name: 'Bu Budi Liling', agustusanFee: 10000 },
+          { id: 10, name: 'Bu Cimung', agustusanFee: 20000 },
+          { id: 11, name: 'Bu Heri', agustusanFee: 10000 },
+          { id: 12, name: 'Bu Tun/Yono', agustusanFee: 10000 },
+          { id: 13, name: 'Bu Iwan', agustusanFee: 10000 },
+          { id: 14, name: 'Bu Melani', agustusanFee: 10000 },
+          { id: 15, name: 'Bu Oka', agustusanFee: 10000 },
+          { id: 16, name: 'Bu Puspo', agustusanFee: 10000 },
+          { id: 17, name: 'Bu Tatik', agustusanFee: 10000 },
+          { id: 18, name: 'Bu Totok/Titik', agustusanFee: 10000 },
+          { id: 19, name: 'Bu Wawan', agustusanFee: 10000 },
+          { id: 20, name: 'Bu Widi', agustusanFee: 10000 }
+        ];
+
+        var ledger = [
+          { id: 1, date: '13/6/26', title: 'Saldo Juni 2026', type: 'masuk', amount: 1122000, isDefault: true },
+          { id: 2, date: '19/7/26', title: 'Arisan Juli', type: 'masuk', amount: 40000, isDefault: true },
+          { id: 3, date: '12/8/26', title: 'Arisan Agustus', type: 'masuk', amount: 175000, isDefault: true },
+          { id: 4, date: '12/9/26', title: 'Dana sosial suami Bu Dani', type: 'keluar', amount: 150000, isDefault: true },
+          { id: 5, date: '12/9/26', title: 'Arisan September', type: 'masuk', amount: 150000, isDefault: true },
+          { id: 6, date: '12/10/26', title: 'Oktober', type: 'masuk', amount: 25000, isDefault: true },
+          { id: 7, date: '11/11/26', title: 'November', type: 'masuk', amount: 115000, isDefault: true },
+          { id: 8, date: '12/12/26', title: 'Desember (sisa arisan)', type: 'masuk', amount: 100000, isDefault: true }
+        ];
+
+        function buildPayments(mk, overrides) {
+          var map = {};
+          for (var i = 0; i < members.length; i++) {
+            var m = members[i];
+            map[m.id] = { paid: getMemberFee(m, mk), note: '', changeReturned: true };
+          }
+          if (overrides) {
+            for (var k in overrides) {
+              if (Object.prototype.hasOwnProperty.call(overrides, k)) map[k] = overrides[k];
+            }
+          }
+          return map;
+        }
+
+        var months = {
+          '2026-06': { payments: buildPayments('2026-06', { 11: { paid: 27000, note: 'Lunas dari bayar 54rb Sep', changeReturned: true } }) },
+          '2026-07': { payments: buildPayments('2026-07', { 11: { paid: 27000, note: 'Lunas dari bayar 54rb Sep', changeReturned: true } }) },
+          '2026-08': { payments: buildPayments('2026-08', { 11: { paid: 25000, note: 'Arisan lunas, utang Posyandu 2rb', changeReturned: true } }) },
+          '2026-09': {
+            payments: buildPayments('2026-09', {
+              11: { paid: 25000, note: 'Arisan lunas, utang Posyandu + Agustusan 12rb', changeReturned: true },
+              12: { paid: 27000, note: 'Utang Agustusan 10rb', changeReturned: true },
+              16: { paid: 27000, note: 'Lunas tertutup Okt 47rb', changeReturned: true }
+            })
+          },
+          '2026-10': {
+            payments: buildPayments('2026-10', {
+              11: { paid: 0, note: 'Belum bayar', changeReturned: true },
+              12: { paid: 27000, note: 'Utang Agustusan 10rb', changeReturned: true },
+              16: { paid: 47000, note: 'Menutup kurang Sep 10rb', changeReturned: true }
+            })
+          },
+          '2026-11': {
+            payments: buildPayments('2026-11', {
+              11: { paid: 0, note: 'Belum bayar', changeReturned: true },
+              12: { paid: 27000, note: 'Utang Agustusan 10rb', changeReturned: true }
+            })
+          },
+          '2026-12': {
+            payments: buildPayments('2026-12', {
+              5: { paid: 0, note: 'Belum bayar', changeReturned: true },
+              11: { paid: 50000, note: 'Arisan Agu+Sep 25+25', changeReturned: true },
+              12: { paid: 27000, note: 'Utang Agustusan 10rb', changeReturned: true },
+              16: { paid: 37000, note: '', changeReturned: true }
+            })
+          }
+        };
+
+        return { members: members, months: months, ledger: ledger };
+      }
+
+      var state = createInitialData();
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.members) && parsed.months && Array.isArray(parsed.ledger)) {
+              state = parsed;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function ensureMonth(mk) {
+        if (!state.months[mk]) state.months[mk] = { payments: {} };
+        if (!state.months[mk].payments) state.months[mk].payments = {};
+        return state.months[mk];
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2500);
+      }
+
+      function copyText(text, successMsg) {
+        function fallback() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(successMsg);
+          } catch (e) { showToast('Gagal menyalin teks'); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast(successMsg); }).catch(fallback);
+        } else { fallback(); }
+      }
+
+      function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+      function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+      function populateMonths() {
+        var sel = document.getElementById('monthSelect');
+        var cut = document.getElementById('debtCutoffSelect');
+        var h1 = '', h2 = '';
+        for (var i = 0; i < AVAILABLE_MONTHS.length; i++) {
+          var k = AVAILABLE_MONTHS[i];
+          h1 += '<option value="' + k + '"' + (k === currentMonth ? ' selected' : '') + '>' + formatMonth(k) + '</option>';
+          h2 += '<option value="' + k + '"' + (k === debtCutoffMonth ? ' selected' : '') + '>s/d ' + formatMonthShort(k) + '</option>';
+        }
+        sel.innerHTML = h1;
+        cut.innerHTML = h2;
+      }
+
+      function shiftMonth(delta) {
+        var idx = AVAILABLE_MONTHS.indexOf(currentMonth);
+        var next = Math.max(0, Math.min(AVAILABLE_MONTHS.length - 1, idx + delta));
+        currentMonth = AVAILABLE_MONTHS[next];
+        document.getElementById('monthSelect').value = currentMonth;
+        renderIuran();
+      }
+
+      function findMember(id) {
+        for (var i = 0; i < state.members.length; i++) {
+          if (state.members[i].id === id) return state.members[i];
+        }
+        return null;
+      }
+
+      // Compute debt accurately (handling Bu Puspo Sep/Okt offset and Bu Heri Dec 50rb allocation)
+      function computeMemberDebts(cutoffKey) {
+        var results = [];
+        var totalAllDebt = 0;
+        var countBerutang = 0;
+        var countLunas = 0;
+
+        for (var i = 0; i < state.members.length; i++) {
+          var m = state.members[i];
+          var totalDebt = 0;
+          var items = [];
+
+          for (var j = 0; j < AVAILABLE_MONTHS.length; j++) {
+            var mk = AVAILABLE_MONTHS[j];
+            if (mk > cutoffKey) break;
+
+            var fee = getMemberFee(m, mk);
+            var p = ensureMonth(mk).payments[m.id];
+            var paid = p ? (Number(p.paid) || 0) : 0;
+
+            // Special rule: Bu Puspo Sep 2026 (27rb) is covered by Okt 2026 (47rb)
+            if (m.id === 16 && mk === '2026-09' && paid === 27000) {
+              var oktP = ensureMonth('2026-10').payments[16];
+              if (oktP && Number(oktP.paid) >= 47000) {
+                continue;
+              }
+            }
+
+            // Special rule: Bu Heri Dec 2026 cash-in 50rb is allocated to Agu+Sep arisan
+            var effectivePaid = paid;
+            var label = 'Kurang bayar';
+            if (m.id === 11 && mk === '2026-12' && paid === 50000) {
+              effectivePaid = 0;
+              label = 'Belum bayar (50rb masuk Agu+Sep)';
+            } else if (paid === 0) {
+              label = 'Belum bayar';
+            } else if (m.id === 11 && mk === '2026-08' && paid === 25000) {
+              label = 'Utang Posyandu';
+            } else if (m.id === 11 && mk === '2026-09' && paid === 25000) {
+              label = 'Utang Posyandu + Agustusan';
+            } else if (isAgustusanActive(mk) && paid === 27000 && m.agustusanFee > 0) {
+              label = 'Utang Agustusan';
+            }
+
+            var diff = fee - effectivePaid;
+            if (diff > 0) {
+              items.push({ monthKey: mk, label: label, amount: diff });
+              totalDebt += diff;
+            }
+          }
+
+          if (totalDebt > 0) { countBerutang++; totalAllDebt += totalDebt; }
+          else { countLunas++; }
+
+          results.push({ member: m, totalDebt: totalDebt, items: items });
+        }
+
+        return { results: results, totalAllDebt: totalAllDebt, countBerutang: countBerutang, countLunas: countLunas };
+      }
+
+      // Compute monthly summary
+      function computeMonthSummary(mk) {
+        var mData = ensureMonth(mk);
+        var agusActive = isAgustusanActive(mk);
+        var totalMasuk = 0, posyanduCount = 0, totalAgustusan = 0;
+        var lunasCount = 0, belumCount = 0;
+        var unreturnedTotal = 0, unreturnedCount = 0;
+
+        for (var i = 0; i < state.members.length; i++) {
+          var m = state.members[i];
+          var fee = getMemberFee(m, mk);
+          var p = mData.payments[m.id];
+          var paid = p ? (Number(p.paid) || 0) : 0;
+          var changeReturned = p ? Boolean(p.changeReturned) : true;
+
+          // Bu Heri Dec 2026 50rb is NOT a change case, it's 25+25 arisan cash-in
+          var isHeriDecSpecial = (mk === '2026-12' && m.id === 11 && paid === 50000);
+
+          if (isHeriDecSpecial) {
+            totalMasuk += 50000;
+            continue;
+          }
+
+          if (paid >= fee) lunasCount++;
+          else if (paid === 0) belumCount++;
+
+          if (paid > fee && !changeReturned) {
+            unreturnedTotal += (paid - fee);
+            unreturnedCount++;
+          }
+
+          var net = Math.min(paid, fee);
+          totalMasuk += net;
+
+          if (paid >= FEE_ARISAN + FEE_POSYANDU) {
+            posyanduCount++;
+            if (agusActive && m.agustusanFee > 0) {
+              var extra = net - (FEE_ARISAN + FEE_POSYANDU);
+              if (extra > 0) totalAgustusan += Math.min(extra, m.agustusanFee);
+            }
+          }
+        }
+
+        var totalPosyandu = posyanduCount * FEE_POSYANDU;
+        var sisaKas = totalMasuk - ARISAN_PAYOUT - totalPosyandu - totalAgustusan;
+
+        return {
+          totalMasuk: totalMasuk, arisan: ARISAN_PAYOUT,
+          posyanduCount: posyanduCount, totalPosyandu: totalPosyandu,
+          totalAgustusan: totalAgustusan, sisaKas: sisaKas,
+          lunasCount: lunasCount, belumCount: belumCount,
+          unreturnedTotal: unreturnedTotal, unreturnedCount: unreturnedCount
+        };
+      }
+
+      function renderIuran() {
+        var sum = computeMonthSummary(currentMonth);
+        var agusActive = isAgustusanActive(currentMonth);
+
+        document.getElementById('headerSubtitle').textContent = agusActive
+          ? state.members.length + ' Anggota • Arisan 25rb + Posyandu 2rb + Agustusan'
+          : state.members.length + ' Anggota • Arisan 25rb + Posyandu 2rb';
+
+        document.getElementById('heroLabel').textContent = 'Total Masuk — ' + formatMonth(currentMonth);
+        document.getElementById('statTotalMasuk').textContent = formatRp(sum.totalMasuk);
+        document.getElementById('statLunasInfo').textContent = 'Lunas: ' + sum.lunasCount + '/' + state.members.length;
+        document.getElementById('statBelumInfo').textContent = 'Belum Bayar: ' + sum.belumCount;
+        document.getElementById('statArisan').textContent = formatRp(sum.arisan);
+        document.getElementById('statPosyandu').textContent = formatRp(sum.totalPosyandu);
+        document.getElementById('statPosyanduNote').textContent = 'Rp2.000 x ' + sum.posyanduCount + ' org';
+        document.getElementById('statAgustusan').textContent = formatRp(sum.totalAgustusan);
+        document.getElementById('statAgustusanNote').textContent = agusActive ? 'Iuran Agustusan bulan ini' : 'Belum ada Agustusan';
+        document.getElementById('statSisaKas').textContent = formatRp(sum.sisaKas);
+        document.getElementById('memberCountLabel').textContent = String(state.members.length);
+
+        var ub = document.getElementById('unreturnedBanner');
+        if (sum.unreturnedTotal > 0) {
+          document.getElementById('unreturnedTotalVal').textContent = formatRp(sum.unreturnedTotal);
+          document.getElementById('unreturnedCountText').textContent = sum.unreturnedCount + ' anggota menunggu kembalian';
+          ub.classList.remove('hidden');
+        } else { ub.classList.add('hidden'); }
+
+        var mb = document.getElementById('monthBanner');
+        if (currentMonth === '2026-12') {
+          mb.textContent = '📅 12 Desember 2026 • Termasuk setoran Bu Heri Rp50.000 (Arisan Agu+Sep)';
+          mb.classList.remove('hidden');
+        } else { mb.classList.add('hidden'); }
+
+        var mData = ensureMonth(currentMonth);
+        var q = searchQuery.toLowerCase();
+        var html = '', shown = 0;
+
+        for (var i = 0; i < state.members.length; i++) {
+          var m = state.members[i];
+          if (q && m.name.toLowerCase().indexOf(q) === -1) continue;
+
+          var fee = getMemberFee(m, currentMonth);
+          var p = mData.payments[m.id] || { paid: 0, note: '', changeReturned: true };
+          var paid = Number(p.paid) || 0;
+          var isHeriDec = (currentMonth === '2026-12' && m.id === 11 && paid === 50000);
+          var change = (!isHeriDec && paid > fee) ? (paid - fee) : 0;
+          var isPendingChange = change > 0 && !p.changeReturned;
+
+          var status = 'belum';
+          var badgeHtml = '<span class="badge badge-belum">Belum Bayar</span>';
+
+          if (isHeriDec) {
+            status = 'kurang';
+            badgeHtml = '<span class="badge badge-kurang">Arisan Agu+Sep (50rb)</span>';
+          } else if (paid >= fee) {
+            status = 'lunas';
+            badgeHtml = '<span class="badge badge-lunas">Lunas</span>';
+          } else if (paid > 0) {
+            status = 'kurang';
+            badgeHtml = '<span class="badge badge-kurang">Kurang ' + formatRp(fee - paid) + '</span>';
+          }
+
+          if (currentFilter === 'belum_kembali') { if (!isPendingChange) continue; }
+          else if (currentFilter !== 'all' && status !== currentFilter) continue;
+          shown++;
+
+          var catBadge = m.agustusanFee === 0
+            ? '<span class="badge badge-tanpa">Tanpa Agustusan (27rb)</span>'
+            : (m.agustusanFee >= 20000
+                ? '<span class="badge badge-khusus">Khusus (47rb)</span>'
+                : '<span class="badge badge-tag">Reguler (37rb)</span>');
+
+          var changeBadge = '';
+          if (change > 0) {
+            changeBadge = p.changeReturned
+              ? ' <span class="badge badge-change-done">✅ Kembali ' + formatRp(change) + '</span>'
+              : ' <span class="badge badge-change-pending">⏳ Belum kembali ' + formatRp(change) + '</span>';
+          }
+
+          html += '<div class="member-card ' + (isPendingChange ? 'belum-kembali' : status) + '" data-member-id="' + m.id + '">';
+          html += '  <div class="member-top"><div><div><span class="member-num">' + (i + 1) + '</span><span class="member-name">' + escapeHtml(m.name) + '</span></div><div>' + catBadge + changeBadge + '</div></div><div>' + badgeHtml + '</div></div>';
+          html += '  <div class="member-bottom"><span style="color:var(--muted);">Tagihan: <strong>' + formatRp(fee) + '</strong></span><span>Diterima: <strong style="color:' + (status === 'lunas' ? 'var(--success)' : (status === 'kurang' ? 'var(--amber)' : 'var(--danger)')) + ';">' + formatRp(paid) + '</strong></span></div>';
+          if (p.note) html += '  <div class="member-note">📝 ' + escapeHtml(p.note) + '</div>';
+          html += '</div>';
+        }
+
+        document.getElementById('membersList').innerHTML = shown > 0 ? html : '<div style="text-align:center;color:var(--muted);padding:18px 0;">Tidak ada anggota yang cocok.</div>';
+      }
+
+      function renderDebtRecap() {
+        var summary = computeMemberDebts(debtCutoffMonth);
+        var cutoffLabel = formatMonth(debtCutoffMonth);
+
+        document.getElementById('debtHeroLabel').textContent = 'Total Tunggakan s/d ' + cutoffLabel;
+        document.getElementById('debtTotalAll').textContent = formatRp(summary.totalAllDebt);
+        document.getElementById('debtCountBerutang').textContent = 'Penunggak: ' + summary.countBerutang + ' orang';
+        document.getElementById('debtCountLunas').textContent = 'Lunas Semua: ' + summary.countLunas + ' orang';
+        document.getElementById('debtCardBerutang').textContent = summary.countBerutang + ' orang';
+        document.getElementById('debtCardLunas').textContent = summary.countLunas + ' orang';
+        document.getElementById('debtAllCount').textContent = String(state.members.length);
+
+        var html = '', shown = 0;
+        for (var i = 0; i < summary.results.length; i++) {
+          var row = summary.results[i], m = row.member, hasDebt = row.totalDebt > 0;
+          if (currentDebtFilter === 'utang' && !hasDebt) continue;
+          shown++;
+
+          var catBadge = m.agustusanFee === 0
+            ? '<span class="badge badge-tanpa">Tanpa Agustusan (27rb)</span>'
+            : (m.agustusanFee >= 20000
+                ? '<span class="badge badge-khusus">Khusus (47rb)</span>'
+                : '<span class="badge badge-tag">Reguler (37rb)</span>');
+
+          html += '<div class="member-card ' + (hasDebt ? 'belum' : 'lunas') + '" style="cursor:default;">';
+          html += '  <div class="member-top"><div><div><span class="member-num">' + (i + 1) + '</span><span class="member-name">' + escapeHtml(m.name) + '</span></div><div>' + catBadge + '</div></div>';
+          html += '  <div style="text-align:right;">' + (hasDebt ? '<span class="badge badge-belum" style="font-size:11.5px;">Utang: ' + formatRp(row.totalDebt) + '</span>' : '<span class="badge badge-lunas">✅ LUNAS (Rp0)</span>') + '</div></div>';
+          if (hasDebt && row.items.length > 0) {
+            html += '  <div class="debt-list">';
+            for (var k = 0; k < row.items.length; k++) {
+              var it = row.items[k];
+              html += '<div class="debt-list-item"><span>• ' + escapeHtml(formatMonthShort(it.monthKey)) + ': ' + escapeHtml(it.label) + '</span><strong>' + formatRp(it.amount) + '</strong></div>';
+            }
+            html += '  </div>';
+          }
+          html += '</div>';
+        }
+        document.getElementById('debtMembersList').innerHTML = shown > 0 ? html : '<div style="text-align:center;color:var(--success);font-weight:700;padding:18px 0;">Semua anggota lunas s/d ' + escapeHtml(cutoffLabel) + '!</div>';
+      }
+
+      function renderLedger() {
+        var running = 0, totalMasuk = 0, totalKeluar = 0, html = '';
+        for (var i = 0; i < state.ledger.length; i++) {
+          var it = state.ledger[i], amt = Number(it.amount) || 0;
+          if (it.type === 'masuk') { running += amt; totalMasuk += amt; }
+          else { running -= amt; totalKeluar += amt; }
+
+          html += '<div class="row-item"><div class="row-left"><div class="row-date">' + escapeHtml(it.date) + '</div><div class="row-title">' + escapeHtml(it.title) + '</div><div class="row-sub">Saldo: ' + formatRp(running) + '</div></div>';
+          html += '<div class="row-right"><div class="row-amount" style="color:' + (it.type === 'masuk' ? 'var(--success)' : 'var(--danger)') + ';">' + (it.type === 'masuk' ? '+' : '-') + formatRp(amt) + '</div>';
+          if (!it.isDefault) {
+            html += '<button type="button" class="btn btn-sm btn-outline" style="color:var(--danger);padding:4px 8px;font-size:11px;" data-del-ledger="' + it.id + '">Hapus</button>';
+          }
+          html += '</div></div>';
+        }
+        document.getElementById('ledgerBalanceBadge').textContent = (running === 1577000 ? 'BALANCE: ' : 'SALDO: ') + formatRp(running);
+        document.getElementById('ledgerTotalMasuk').textContent = 'Masuk: ' + formatRp(totalMasuk);
+        document.getElementById('ledgerTotalKeluar').textContent = 'Keluar: ' + formatRp(totalKeluar);
+        document.getElementById('ledgerList').innerHTML = html;
+      }
+
+      function renderAll() { renderIuran(); renderDebtRecap(); renderLedger(); }
+
+      // Sheet Settings & Sync
+      function openSheetModal() {
+        var url = getScriptUrl();
+        document.getElementById('sheetUrlInput').value = url;
+        var box = document.getElementById('sheetStatusBox');
+        if (url) {
+          box.className = 'sheet-status-box ok';
+          box.textContent = 'Status: ✅ Tersambung';
+        } else {
+          box.className = 'sheet-status-box empty';
+          box.textContent = 'Status: ⚠️ Belum diset';
+        }
+        openModal('sheetModal');
+      }
+
+      function syncToGoogleSheet() {
+        var url = getScriptUrl();
+        if (!url) {
+          showToast('Tempel URL Web App terlebih dahulu');
+          openSheetModal();
+          return;
+        }
+
+        var btn = document.getElementById('btnSyncSheet');
+        btn.disabled = true;
+        btn.textContent = '⏳ Mengirim...';
+
+        var monthsToSync = [];
+        for (var mIdx = 0; mIdx < AVAILABLE_MONTHS.length; mIdx++) {
+          var mk = AVAILABLE_MONTHS[mIdx];
+          if (mk <= currentMonth) monthsToSync.push(mk);
+        }
+
+        var anggotaHeader = ['No', 'Nama'];
+        for (var hIdx = 0; hIdx < monthsToSync.length; hIdx++) {
+          var pKey = monthsToSync[hIdx].split('-');
+          var shortLbl = (MONTH_SHORT[parseInt(pKey[1], 10) - 1] || pKey[1]) + ' ' + pKey[0].slice(-2);
+          anggotaHeader.push(shortLbl);
+        }
+        anggotaHeader.push('Status', 'Total Kurang / Utang', 'Kembalian Belum Dikasih', 'Catatan');
+
+        var debtSummary = computeMemberDebts(currentMonth);
+        var mDataCurrent = ensureMonth(currentMonth);
+
+        var anggotaRows = [];
+        for (var i = 0; i < debtSummary.results.length; i++) {
+          var dr = debtSummary.results[i];
+          var m = dr.member;
+          var row = [i + 1, m.name];
+
+          for (var cIdx = 0; cIdx < monthsToSync.length; cIdx++) {
+            var mkCol = monthsToSync[cIdx];
+            var colPayment = ensureMonth(mkCol).payments[m.id] || { paid: 0, note: '', changeReturned: true };
+            var colPaid = Number(colPayment.paid) || 0;
+            var cellVal;
+
+            if (m.id === 11 && mkCol === '2026-12' && colPaid === 50000) {
+              cellVal = '50000 (Agu+Sep)';
+            } else if (m.id === 11 && (mkCol === '2026-08' || mkCol === '2026-09') && colPaid === 25000) {
+              cellVal = '25000 (Arisan saja)';
+            } else if (colPaid === 0) {
+              cellVal = '0 (Belum)';
+            } else {
+              cellVal = colPaid;
+            }
+            row.push(cellVal);
+          }
+
+          var feeCur = getMemberFee(m, currentMonth);
+          var pCur = mDataCurrent.payments[m.id] || { paid: 0, note: '', changeReturned: true };
+          var paidCur = Number(pCur.paid) || 0;
+          var isHeriDec = (currentMonth === '2026-12' && m.id === 11 && paidCur === 50000);
+          var pendingChange = (!isHeriDec && paidCur > feeCur && !pCur.changeReturned) ? (paidCur - feeCur) : 0;
+
+          var statusText = dr.totalDebt > 0 ? 'Ada Tunggakan' : 'LUNAS';
+          if (pendingChange > 0) statusText += ' (Kembalian Tertunda)';
+
+          var noteText = (m.id === 16 && dr.items.length === 0) ? '' : (pCur.note || '');
+          if (dr.items.length > 0) {
+            var parts = [];
+            for (var k = 0; k < dr.items.length; k++) {
+              parts.push(formatMonthShort(dr.items[k].monthKey) + ': ' + dr.items[k].label + ' ' + formatRp(dr.items[k].amount));
+            }
+            noteText = parts.join('; ');
+          }
+
+          row.push(statusText, dr.totalDebt, pendingChange, noteText);
+          anggotaRows.push(row);
+        }
+
+        // Helper to pad rows to match anggotaHeader.length
+        var colCount = anggotaHeader.length;
+        function padRow(arr) {
+          var copy = arr.slice(0, colCount);
+          while (copy.length < colCount) copy.push('');
+          return copy;
+        }
+
+        var saldoRows = [];
+        var running = 0;
+        for (var s = 0; s < state.ledger.length; s++) {
+          var it = state.ledger[s];
+          var amt = Number(it.amount) || 0;
+          var masuk = it.type === 'masuk' ? amt : 0;
+          var keluar = it.type === 'keluar' ? amt : 0;
+          running += masuk - keluar;
+          saldoRows.push([it.date, it.title, masuk, keluar, running]);
+        }
+
+        // Append blank spacer row + REKAP SALDO KAS section below member table
+        anggotaRows.push(padRow([]));
+        anggotaRows.push(padRow(['', 'REKAP SALDO KAS (Juni 2026 – Seterusnya)']));
+        anggotaRows.push(padRow(['Tanggal', 'Keterangan', 'Masuk (+)', 'Keluar (-)', 'Saldo Sisa']));
+        for (var sr = 0; sr < saldoRows.length; sr++) {
+          anggotaRows.push(padRow(saldoRows[sr]));
+        }
+        anggotaRows.push(padRow(['', 'SALDO AKHIR', '', '', running]));
+
+        var payload = {
+          anggotaHeader: anggotaHeader,
+          anggotaRows: anggotaRows,
+          saldoRows: saldoRows
+        };
+
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload)
+        })
+          .then(function () {
+            showToast('Data lengkap per bulan & rekap dikirim ke Google Sheet!');
+          })
+          .catch(function (err) {
+            showToast('Gagal kirim ke Sheet: ' + (err && err.message ? err.message : 'Cek koneksi/URL'));
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = '🔄 Kirim ke Google Sheet';
+          });
+      }
+
+      // Pay Modal
+      function updateChangeStatusUI() {
+        document.getElementById('btnChangeDone').classList.toggle('active-done', modalChangeReturned);
+        document.getElementById('btnChangePending').classList.toggle('active-pending', !modalChangeReturned);
+      }
+
+      function openPayModal(memberId) {
+        var m = findMember(memberId);
+        if (!m) return;
+        var fee = getMemberFee(m, currentMonth);
+        var p = ensureMonth(currentMonth).payments[m.id] || { paid: 0, note: '', changeReturned: true };
+        var initialPaid = p.paid > 0 ? p.paid : fee;
+
+        document.getElementById('payMemberId').value = String(m.id);
+        document.getElementById('payModalName').textContent = m.name;
+        document.getElementById('payModalSub').textContent = formatMonth(currentMonth);
+        document.getElementById('payTagihanVal').textContent = formatRp(fee);
+        document.getElementById('payTagihanDetail').textContent = isAgustusanActive(currentMonth)
+          ? 'Arisan 25rb + Posyandu 2rb + Agustusan ' + Math.round((m.agustusanFee || 0) / 1000) + 'rb'
+          : 'Arisan 25rb + Posyandu 2rb (Belum ada Agustusan)';
+        document.getElementById('payAmountInput').value = String(initialPaid);
+        document.getElementById('payNoteInput').value = p.note || '';
+        modalChangeReturned = (initialPaid > fee) ? Boolean(p.changeReturned) : true;
+        updateChangeStatusUI();
+        updateCalc();
+        openModal('payModal');
+      }
+
+      function updateCalc() {
+        var m = findMember(Number(document.getElementById('payMemberId').value));
+        if (!m) return;
+        var fee = getMemberFee(m, currentMonth);
+        var given = Math.max(0, Number(document.getElementById('payAmountInput').value) || 0);
+        var isHeriDec = (currentMonth === '2026-12' && m.id === 11 && given === 50000);
+
+        document.getElementById('btnQuickPas').classList.toggle('active', given === fee);
+        var qBtns = document.querySelectorAll('.quick-btn[data-quick]');
+        for (var i = 0; i < qBtns.length; i++) {
+          qBtns[i].classList.toggle('active', given === Number(qBtns[i].getAttribute('data-quick')));
+        }
+
+        var box = document.getElementById('calcBox'), lbl = document.getElementById('calcLabel'),
+            val = document.getElementById('calcValue'), sub = document.getElementById('calcSub'),
+            wrap = document.getElementById('changeStatusWrap');
+
+        if (given === 0) {
+          box.className = 'calc-box nol'; lbl.textContent = 'Status'; val.textContent = 'Belum Bayar'; sub.textContent = 'Kurang ' + formatRp(fee); wrap.classList.add('hidden');
+        } else if (isHeriDec) {
+          box.className = 'calc-box kurang'; lbl.textContent = 'Alokasi Khusus'; val.textContent = 'Arisan Agu+Sep'; sub.textContent = 'Rp25.000 + Rp25.000 (Tanpa Kembalian)'; wrap.classList.add('hidden');
+        } else if (given < fee) {
+          box.className = 'calc-box kurang'; lbl.textContent = 'Kurang Bayar'; val.textContent = formatRp(fee - given); sub.textContent = 'Dari tagihan ' + formatRp(fee); wrap.classList.add('hidden');
+        } else if (given === fee) {
+          box.className = 'calc-box pas'; lbl.textContent = 'Status'; val.textContent = 'Uang Pas (Lunas)'; sub.textContent = 'Tidak ada kembalian'; wrap.classList.add('hidden');
+        } else {
+          var change = given - fee;
+          wrap.classList.remove('hidden');
+          updateChangeStatusUI();
+          box.className = modalChangeReturned ? 'calc-box kembali' : 'calc-box kembali-pending';
+          lbl.textContent = modalChangeReturned ? 'Kembalian (Sudah Dikasih)' : 'Kembalian (Belum Dikasih)';
+          val.textContent = formatRp(change);
+          sub.textContent = 'Diterima ' + formatRp(given) + ' — Tagihan ' + formatRp(fee);
+        }
+      }
+
+      function switchTab(tab) {
+        var btns = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tab);
+        document.getElementById('tabPanelIuran').classList.toggle('hidden', tab !== 'iuran');
+        document.getElementById('tabPanelUtang').classList.toggle('hidden', tab !== 'utang');
+        document.getElementById('tabPanelSaldo').classList.toggle('hidden', tab !== 'saldo');
+      }
+
+      function bindEvents() {
+        document.getElementById('btnSyncSheet').addEventListener('click', syncToGoogleSheet);
+        document.getElementById('btnOpenSheetSettings').addEventListener('click', openSheetModal);
+        document.getElementById('btnSaveSheetUrl').addEventListener('click', function () {
+          var url = document.getElementById('sheetUrlInput').value.trim();
+          setScriptUrl(url);
+          closeModal('sheetModal');
+          showToast(url ? 'Link Google Sheet tersimpan!' : 'Link dikosongkan');
+        });
+        document.getElementById('btnClearSheetUrl').addEventListener('click', function () {
+          document.getElementById('sheetUrlInput').value = '';
+          setScriptUrl('');
+          openSheetModal();
+          showToast('Link dihapus');
+        });
+
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+        }
+
+        document.getElementById('btnPrevMonth').addEventListener('click', function () { shiftMonth(-1); });
+        document.getElementById('btnNextMonth').addEventListener('click', function () { shiftMonth(1); });
+        document.getElementById('monthSelect').addEventListener('change', function (e) { currentMonth = e.target.value; renderIuran(); });
+        document.getElementById('searchInput').addEventListener('input', function (e) { searchQuery = e.target.value; renderIuran(); });
+
+        var pills = document.querySelectorAll('.pill[data-filter]');
+        for (var p = 0; p < pills.length; p++) {
+          pills[p].addEventListener('click', function () {
+            currentFilter = this.getAttribute('data-filter');
+            for (var j = 0; j < pills.length; j++) pills[j].classList.remove('active');
+            this.classList.add('active');
+            renderIuran();
+          });
+        }
+
+        document.getElementById('debtCutoffSelect').addEventListener('change', function (e) { debtCutoffMonth = e.target.value; renderDebtRecap(); });
+        var debtPills = document.querySelectorAll('.pill[data-debt-filter]');
+        for (var d = 0; d < debtPills.length; d++) {
+          debtPills[d].addEventListener('click', function () {
+            currentDebtFilter = this.getAttribute('data-debt-filter');
+            for (var j = 0; j < debtPills.length; j++) debtPills[j].classList.remove('active');
+            this.classList.add('active');
+            renderDebtRecap();
+          });
+        }
+
+        document.getElementById('btnCopyWa').addEventListener('click', function () {
+          var sum = computeMonthSummary(currentMonth);
+          var lines = ['*LAPORAN KAS & ARISAN RT*', 'Bulan: *' + formatMonth(currentMonth) + '*'];
+          if (currentMonth === '2026-12') { lines.push('Tanggal: 12 Desember 2026'); }
+          lines.push('--------------------');
+          lines.push('Total Masuk: ' + formatRp(sum.totalMasuk));
+          lines.push('Uang Arisan: ' + formatRp(sum.arisan));
+          lines.push('Posyandu: ' + formatRp(sum.totalPosyandu) + ' (' + sum.posyanduCount + ' org x 2rb)');
+          lines.push('Agustusan: ' + formatRp(sum.totalAgustusan));
+          lines.push('Sisa Masuk Kas: ' + formatRp(sum.sisaKas));
+          if (sum.unreturnedTotal > 0) lines.push('Kembalian Belum Dikasih: ' + formatRp(sum.unreturnedTotal));
+          copyText(lines.join('\n'), 'Laporan WA disalin!');
+        });
+
+        document.getElementById('btnCopyDebtWa').addEventListener('click', function () {
+          var summary = computeMemberDebts(debtCutoffMonth);
+          var lines = ['*REKAP TUNGGAKAN ARISAN RT*', 'Posisi s/d: *' + formatMonth(debtCutoffMonth) + '*', '--------------------'];
+          if (summary.countBerutang === 0) lines.push('Alhamdulillah semua anggota sudah lunas.');
+          else {
+            lines.push('Total Tunggakan: *' + formatRp(summary.totalAllDebt) + '* (' + summary.countBerutang + ' orang)');
+            lines.push('');
+            for (var i = 0; i < summary.results.length; i++) {
+              var row = summary.results[i];
+              if (row.totalDebt <= 0) continue;
+              lines.push('*' + row.member.name + '* — Total: ' + formatRp(row.totalDebt));
+              for (var k = 0; k < row.items.length; k++) {
+                lines.push('  • ' + formatMonthShort(row.items[k].monthKey) + ': ' + row.items[k].label + ' ' + formatRp(row.items[k].amount));
+              }
+              lines.push('');
+            }
+          }
+          copyText(lines.join('\n'), 'Daftar utang WA disalin!');
+        });
+
+        document.getElementById('membersList').addEventListener('click', function (e) {
+          var card = e.target.closest('.member-card');
+          if (card) openPayModal(Number(card.getAttribute('data-member-id')));
+        });
+
+        document.getElementById('btnQuickPas').addEventListener('click', function () {
+          var m = findMember(Number(document.getElementById('payMemberId').value));
+          if (!m) return;
+          document.getElementById('payAmountInput').value = String(getMemberFee(m, currentMonth));
+          modalChangeReturned = true; updateCalc();
+        });
+
+        var qBtns = document.querySelectorAll('.quick-btn[data-quick]');
+        for (var q = 0; q < qBtns.length; q++) {
+          qBtns[q].addEventListener('click', function () {
+            var val = Number(this.getAttribute('data-quick'));
+            document.getElementById('payAmountInput').value = String(val);
+            var m = findMember(Number(document.getElementById('payMemberId').value));
+            if (m && val > getMemberFee(m, currentMonth)) modalChangeReturned = false;
+            updateCalc();
+          });
+        }
+
+        document.getElementById('payAmountInput').addEventListener('input', updateCalc);
+        document.getElementById('btnChangeDone').addEventListener('click', function () { modalChangeReturned = true; updateCalc(); });
+        document.getElementById('btnChangePending').addEventListener('click', function () { modalChangeReturned = false; updateCalc(); });
+        document.getElementById('btnPayReset').addEventListener('click', function () {
+          document.getElementById('payAmountInput').value = '0';
+          document.getElementById('payNoteInput').value = '';
+          modalChangeReturned = true; updateCalc();
+        });
+
+        document.getElementById('btnPaySave').addEventListener('click', function () {
+          var id = Number(document.getElementById('payMemberId').value);
+          var m = findMember(id);
+          var paid = Math.max(0, Number(document.getElementById('payAmountInput').value) || 0);
+          var fee = m ? getMemberFee(m, currentMonth) : 0;
+          var note = document.getElementById('payNoteInput').value.trim();
+          var changeReturned = paid > fee ? Boolean(modalChangeReturned) : true;
+          ensureMonth(currentMonth).payments[id] = { paid: paid, note: note, changeReturned: changeReturned };
+          saveState(); closeModal('payModal'); renderAll(); showToast('Pembayaran tersimpan!');
+        });
+
+        document.getElementById('btnOpenLedgerModal').addEventListener('click', function () { openModal('ledgerModal'); });
+        document.getElementById('btnSaveLedger').addEventListener('click', function () {
+          var date = document.getElementById('ledgerDate').value.trim();
+          var title = document.getElementById('ledgerTitle').value.trim();
+          var type = document.getElementById('ledgerType').value;
+          var amount = Math.max(0, Number(document.getElementById('ledgerAmount').value) || 0);
+          if (!date || !title || amount <= 0) { showToast('Lengkapi tanggal, keterangan & nominal'); return; }
+          state.ledger.push({ id: Date.now(), date: date, title: title, type: type, amount: amount, isDefault: false });
+          document.getElementById('ledgerDate').value = '';
+          document.getElementById('ledgerTitle').value = '';
+          document.getElementById('ledgerAmount').value = '';
+          saveState(); closeModal('ledgerModal'); renderLedger(); showToast('Transaksi ditambahkan!');
+        });
+
+        document.getElementById('ledgerList').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-del-ledger]');
+          if (btn) {
+            var id = Number(btn.getAttribute('data-del-ledger'));
+            state.ledger = state.ledger.filter(function (it) { return it.id !== id; });
+            saveState(); renderLedger(); showToast('Transaksi dihapus');
+          }
+        });
+
+        document.getElementById('btnOpenReset').addEventListener('click', function () { openModal('resetModal'); });
+        document.getElementById('btnConfirmReset').addEventListener('click', function () {
+          state = createInitialData();
+          currentMonth = '2026-12'; debtCutoffMonth = '2026-12';
+          currentFilter = 'all'; currentDebtFilter = 'utang'; searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('monthSelect').value = currentMonth;
+          document.getElementById('debtCutoffSelect').value = debtCutoffMonth;
+          saveState(); closeModal('resetModal'); renderAll(); showToast('Data dikembalikan ke awal');
+        });
+
+        var closeBtns = document.querySelectorAll('[data-close]');
+        for (var c = 0; c < closeBtns.length; c++) {
+          closeBtns[c].addEventListener('click', function () { closeModal(this.getAttribute('data-close')); });
+        }
+        var backdrops = document.querySelectorAll('.modal-backdrop');
+        for (var b = 0; b < backdrops.length; b++) {
+          backdrops[b].addEventListener('click', function (e) { if (e.target === this) this.classList.add('hidden'); });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState(); populateMonths(); bindEvents(); renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
